@@ -480,14 +480,32 @@
 
     .finish-buttons {
         display: flex;
-        gap: 10px;
+        gap: 50px;
         justify-content: center;
         flex-wrap: wrap;
     }
 
+    /* Checkbox styling */
+    .checkbox-label {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 0.9rem;
+        font-weight: 600;
+        cursor: pointer;
+    }
+
+    .checkbox-label input[type="checkbox"] {
+        width: 14px;
+        height: 14px;
+        accent-color: #017399;
+        cursor: pointer;
+    }
+
+/* Button style untuk putaran */
     .btn-finish {
-        background: #fff;
-        border: 2px solid #999;
+        background: transparent;
+        border: 2px solid #777777;
         color: #333;
         padding: 6px 14px;
         border-radius: 20px;
@@ -499,33 +517,174 @@
         transition: all 0.3s ease;
     }
 
-    .btn-finish .dot {
-        width: 10px;
-        height: 10px;
-        background: #999;
-        border-radius: 50%;
-        display: inline-block;
+    .finish-container {
+        background: #fff;
+        border-radius: 12px;
+        padding: 12px 25px;
+        margin-top: 15px;
+        width: 100%;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        display: inline-block; /* agar lebarnya mengikuti tombol */
     }
 
     .btn-finish.active {
-        border-color: #00bfff;
-        color: #00bfff;
+        border-color: #0F99C7;
+        color: #017399;
     }
 
-    .btn-finish.active .dot {
-        background: #00bfff;
+    .btn-finish:disabled {
+        opacity: 0.6;
+        cursor: not-allowed;
     }
 
-    .btn-finish.done {
-        color: #999;
-        background: #f2f2f2;
-        border-color: #ddd;
+    .checkbox-label span{
+        color: #0F99C7;
     }
 
-    .btn-finish.done .dot {
-        background: #999;
+    .checkbox-label input[type="checkbox"] {
+        appearance: none;
+        -webkit-appearance: none;
+        width: 16px;
+        height: 16px;
+        border: 2px solid #999;
+        border-radius: 50%; /* ini bikin bulat */
+        outline: none;
+        cursor: pointer;
+        position: relative;
+        transition: all 0.2s ease-in-out;
     }
 
-    .btn-finish:hover {
-        opacity: 0.8;
+    .checkbox-label input[type="checkbox"]:checked {
+        background-color: #017399;
+        border-color: #017399;
+    }
+
+    .checkbox-label input[type="checkbox"]:checked::after {
+        content: "";
+        position: absolute;
+        top: 3px;
+        left: 3px;
+        width: 6px;
+        height: 6px;
+        background: white;
+        border-radius: 50%;
+    }
+
+    .card-denyut {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        background: linear-gradient(to bottom, rgba(255, 255, 255, 0.7) 35%, rgba(179, 236, 255, 0.5) 100%);
+        border: 5px solid #017399;
+        border-radius: 12px;
+        padding-left: 40px;
+        padding-right: 40px;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+        gap: 30px;
+        height: 400px;
+        margin-top: 40px;
+    }
+
+    .denyut-left {
+        flex: 0 0 55%;  /* ganti sesuai kebutuhan, default 55% */
+        max-width: 55%;
+    }
+
+    .denyut-left h3 {
+        color: #000;
+        font-weight: 700;
+        font-size: 1.2rem;
+        margin-bottom: 10px;
+    }
+
+    .denyut-left p {
+        color: #333;
+        font-size: 0.95rem;
+        margin-bottom: 10px;
+        margin-left: 0;
+        text-align: justify;
+        justify-content: center;;
+    }
+
+    .denyut-left strong {
+        display: block;
+        margin-bottom: 5px;
+    }
+
+    .denyut-left ol {
+        margin-left: 18px;
+        font-size: 0.9rem;
+        line-height: 1.5;
+        margin-bottom: 15px;
+    }
+
+    .denyut-input {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+    }
+
+    .denyut-input input {
+        padding: 8px 10px;
+        border: 2px solid #90E3FF;
+        border-radius: 30px;
+        font-size: 0.9rem;
+        width: 220px;
+    }
+
+    .denyut-input .bpm-label {
+        background: #ffffff;
+        color: #555;
+        padding: 8px 12px;
+        border-radius: 30px;
+        font-size: 0.85rem;
+        border: 2px solid #90E3FF;
+    }
+
+    .btn-simpan {
+        background: #333;
+        color: #fff;
+        border: none;
+        padding: 8px 16px;
+        border-radius: 20px;
+        font-weight: 600;
+        cursor: pointer;
+        font-size: 0.9rem;
+        width: 100px;
+        transition: background 0.3s ease;
+    }
+
+    .btn-simpan:hover {
+        background: #555;
+    }
+
+    .denyut-right img {
+        width: 390px;
+        max-width: 100%;
+        height: auto;
+    }
+
+    .footer {
+      background: #FFF2E6;
+      padding: 0.75rem 2rem;
+      margin-top: 40px;
+      height: auto;
+    }
+
+    .footer-content {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .footer-content img {
+      height: 55px; /* samain kayak header */
+    }
+
+    .footer-content p {
+      font-size: 0.8rem;
+      color: #333;
     }

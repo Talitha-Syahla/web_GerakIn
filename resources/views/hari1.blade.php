@@ -224,16 +224,69 @@
                     <span class="highlight">Tandai</span> setiap putaran selesai — karena progres itu layak dirayakan!
                 </p>
 
-                <div class="finish-buttons">
-                    <button class="btn-finish done"><span class="dot"></span> Putaran 1</button>
-                    <button class="btn-finish active"><span class="dot"></span> Mulai Putaran 2</button>
-                    <button class="btn-finish"><span class="dot"></span> Mulai Putaran 3</button>
+                <div class="finish-container">
+                    <div class="finish-buttons">
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="putaran1">
+                            <span>Putaran 1</span>
+                        </label>
+                        <button class="btn-finish active"></span> Mulai Putaran 2</button>
+                        <button class="btn-finish" disabled></span> Mulai Putaran 3</button>
+                    </div>
                 </div>
             </div>
         </div>
 
+        <div class="card-denyut">
+            <div class="denyut-left">
+                <h3>Catat Denyut Jantungmu Sekarang!</h3>
+                <p>
+                    Setelah menyelesaikan latihan inti hari ini, saatnya kamu mengukur denyut jantung untuk melihat
+                    seberapa keras tubuhmu bekerja.
+                </p>
+                <strong>Langkah-Langkah:</strong>
+                <ol>
+                    <li>Duduk tenang selama 30 detik setelah latihan.</li>
+                    <li>Temukan denyut di pergelangan tangan atau leher.</li>
+                    <li>Hitung jumlah denyutan selama 15 detik, lalu kalikan dengan 4.</li>
+                    <li>Kemudian masukkan hasil denyut jantungmu di bawah ini!</li>
+                </ol>
 
+                <div class="denyut-input">
+                    <input type="text" placeholder="Hasil Denyut Jantung">
+                    <span class="bpm-label">BPM</span>
+                    <button class="btn-simpan">Simpan</button>
+                </div>
+            </div>
 
+            <div class="denyut-right">
+                <img src="{{ asset('images/latihan catat-denyut.png') }}">
+            </div>
+        </div>
+
+        <!-- PENDINGINAN -->
+        <div class="session-card">
+            <div class="session-text">
+                <h2>3. Sesi Pendinginan</h2>
+            </div>
+            <div class="session-content">
+                <div class="session-left">
+                    <!-- Session Image / Video -->
+                    <div class="session-video" data-video="https://www.youtube.com/embed/MunJHoBEXzI?si=cPil1BGFaSTkgVzJ">
+                        <div class="thumbnail-wrapper">
+                            <img src="{{ asset('images/hari1/pendinginan.png') }}">
+                        </div>
+                    </div>
+                </div>
+                <div class="session-right">
+                    <h3>Latihan selesai, tapi jangan langsung berhenti!</h3>
+                    <span>Tubuhmu butuh waktu untuk kembali ke kondisi normal. Pendinginan membantu menurunkan detak jantung secara bertahap, 
+                        mengurangi ketegangan otot, dan mempercepat pemulihan. Luangkan waktu sekitar 3 menit untuk melakukan gerakan seperti 
+                        yang ada pada video.</span>
+                </div>
+            </div>
+        </div>
+    
         <!-- ✅ Popup Video -->
         <div id="video-modal" class="video-modal">
             <div class="video-content">
@@ -243,7 +296,12 @@
         </div>
     </section>
 
-    
+    <footer class="footer">
+        <div class="footer-content">
+        <img src="{{ asset('images/Logo.png') }}" alt="GerakIn Logo">
+        <p>&copy; 2025 GerakIn. All rights reserved</p>
+        </div>
+    </footer>
 
     <script>
         document.addEventListener("DOMContentLoaded", () => {

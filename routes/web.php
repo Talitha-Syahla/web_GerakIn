@@ -53,3 +53,4 @@ Route::get('/latihan', [LatihanController::class, 'index']);
 Route::get('/hari1', function () {
     return view('hari1');
 });
+Route::get('/hari1', [LatihanController::class, 'hari1'])->middleware('auth');
