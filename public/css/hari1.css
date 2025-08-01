@@ -1,0 +1,531 @@
+* {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins';
+    }
+
+    body {
+      background: #ffffff;
+      min-height: 100vh;
+      margin: 0 auto;
+      color: #333;
+      line-height: 1.6;
+      padding-top: 65px;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+    }
+
+    body > *:last-child {
+      margin-bottom: 0 !important;
+    }
+
+    main{
+        flex: 1;
+    }
+
+    /* Tombol Back */
+    .back-btn a {
+        margin-top: 20px;
+        font-size: 20px;
+        color: #000;
+        text-decoration: none;
+    }
+
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 1000; /* pastikan muncul di atas konten lain */
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 2rem;
+      box-shadow: 0 6px 20px rgba(242, 114, 25, 0.1); /* Lebih natural */
+      border-bottom: 1.5px solid rgba(242, 114, 25, 0.15);
+      background-color: white;
+      height: 80px;
+    }
+
+    header img.logo {
+      height: 60px;
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: black;
+      font-weight: 500;
+      font-size: 0.90rem;
+      line-height: 1;
+      position: relative;
+    }
+
+    nav a.active {
+      color: #F68026;
+    }
+
+    nav a.active::after {
+      content: '';
+      position: absolute;
+      bottom: -6px;
+      left: 0;
+      width: 100%;
+      height: 2px;
+      background: #F68026;
+    }
+
+    nav img {
+      height: 30px;
+    }
+
+    .nav-icon svg {
+      width: 24px;
+      height: 24px;
+      vertical-align: middle;
+    }
+
+    /* Hero Section */
+    .hero-container {
+        margin-top: 0;
+        padding: 15px;
+        width: 1100px;
+        max-width: 1200px;
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .hero-container h2 {
+        font-size: 1.5rem;
+        margin-bottom: 5px; /* jarak ke bawah */
+        color: #000;
+        display: flex;
+        align-items: center;
+    }
+
+    .hero-container p{
+        gap: 10px;
+        text-align: justify;
+        margin-left: 40px;
+        font-size: 0.95rem;
+    }
+
+    .info-card {
+        display: flex;
+        justify-content: space-between; 
+        align-items: center;
+        background: #FFF2E6;
+        border: 1.5px solid #F68026;
+        border-radius: 12px;
+        margin-top: 15px;
+        padding-left: 55px;
+        padding-right: 55px;
+        width: 100%;
+        min-height: 210px; /* biar proporsional */
+        box-shadow: 0 6px 20px rgba(242,114,25, 0.15);
+    }
+
+    .info-text{
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        gap: 8px; /* jarak antar baris */
+        flex: 1;
+    }
+
+    .info-text p {
+        margin: 0;
+        font-size: 1rem;
+        display: flex;
+        align-items: center;
+    }
+
+    .info-text span{
+        font-size: 0.85rem;
+        margin-left: 47px;
+        margin-top: -5px;
+    }
+
+    .info-image img {
+        width: 100%;
+        height: 150px;
+        object-fit: cover;
+        border-radius: 6px;
+        align-items: center;
+    }
+
+    .back-btn {
+        position: relative;
+        width: 1100px;
+        max-width: 1200px;
+        margin: 20px 105px 0; /* memberi jarak dari header */
+    }
+
+    .back-btn a {
+        display: inline-block;
+        font-size: 20px;
+        color: #000;
+        text-decoration: none;
+        transition: color 0.4s ease;
+    }
+
+    .back-btn a:hover {
+        color: #F68026;
+    }
+
+    .intro-text {
+        margin-bottom: 15px;
+    }
+
+    .icon-img {
+        width: 25px;
+        height: 25px;
+        vertical-align: middle;
+        margin-right: 12px;
+    }
+
+/* --- SESI PEMANASAN --- */
+    .session-card {
+        display: flex;
+        flex-direction: column;
+        gap: 15px;
+        background: #fff;
+        border-radius: 12px;
+        padding-left: 55px;
+        padding-right: 55px;
+        margin-top: 50px;
+        width: 100%;
+        margin-left: auto;
+        margin-right: auto;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+    }
+    .session-text {
+        width: 100%;
+    }
+
+    .session-text h2{
+        font-size: 1.2rem;
+        margin-top: 20px;
+        color: #F68026;
+    }
+
+    .session-content {
+        display: flex;
+        flex-direction: row;
+        gap: 20px;
+    }
+
+    .session-left {
+        flex: 1;
+    }
+
+    .session-right {
+        flex: 2;
+        text-align: justify;
+        margin-left: -200px;
+    }
+
+    .session-right h3{
+        font-size: 1rem;
+    }
+
+    .session-right span{
+        font-size: 0.9rem;
+    }
+
+    .session-video {
+        position: relative;
+        width: 200px;
+        height: 150px;
+        cursor: pointer;
+        margin-left: -20px;
+    }
+
+    .thumbnail-wrapper img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+
+    /* Saat video tampil */
+    .session-video iframe {
+        width: 160px;
+        height: 100px;
+        border-radius: 8px;
+        display: none;
+    }
+
+    .video-modal {
+        display: none;
+        position: fixed;
+        z-index: 9999;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0,0,0,0.6);
+        justify-content: center;
+        align-items: center;
+    }
+
+    .video-content {
+        position: relative;
+        width: 70%;
+        max-width: 800px;
+        margin: 8% auto;
+        background: #000;
+        padding: 10px;
+        border-radius: 8px;
+    }
+
+    .video-content iframe {
+        width: 100%;
+        height: 450px;
+        border-radius: 8px;
+    }
+
+    .close-btn {
+        position: absolute;
+        top: 10px;
+        right: 15px;
+        font-size: 24px;
+        color: white;
+        cursor: pointer;
+    }
+
+/* --- LATIHAN INTII --- */
+    .latihan-section {
+        padding: 20px 20px;
+        margin-top: 50px;
+        width: 100%;
+        margin-left: auto;
+        margin-right: auto;
+        background: #ffffff;
+        border-radius: 10px;
+        font-family: 'Poppins';
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+    }
+
+    .latihan-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        width: 100%;
+        padding-left: 35px;
+        padding-right: 10px;
+    }
+
+    .latihan-header h2 {
+        font-size: 1.2rem;
+        margin-top: 20px;
+        color: #F68026;
+    }
+
+    .latihan-header .putaran {
+        font-weight: bold;
+    }
+
+    .latihan-subtitle {
+        margin-top: 15px;
+        font-size: 0.9rem;
+        color: #333333;
+        text-align: center;
+        flex-direction: column;
+        align-items: center; 
+        justify-content: center;
+        display: flex;
+    }
+
+    .latihan-subtitle span{
+        font-size: 0.8rem;
+        margin-top: -35px;
+        margin-bottom: 20px;
+        text-align: center;
+        width: 100%;
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .latihan-card {
+        display: flex;
+        background: #EBFAFF;
+        border-radius: 15px;
+        padding: 30px;
+        padding-left: 50px;
+        padding-right: 50px;
+        margin-bottom: 20px;
+        gap: 10px;
+        align-items: flex-start;
+    }
+
+    .latihan-video {
+        position: relative;
+        width: 200px;
+        height: 150px;
+        cursor: pointer;
+        margin-left: -20px;
+    }
+
+    .latihan-video img {
+        width: 100%;
+    }
+
+    .play-button {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        font-size: 24px;
+        color: white;
+        background: rgba(0,0,0,0.5);
+        padding: 5px 10px;
+        border-radius: 50%;
+    }
+
+    .latihan-info {
+        flex: 1;
+        gap: 45px;
+        margin-left: 10px;
+    }
+
+    .latihan-info p{
+        flex: 1;
+        margin-left: 10px;
+        margin-bottom: 10px;
+        font-size: 0.9rem;
+        line-height: 26px;
+    }
+
+    .latihan-title h3{
+        margin-left: 10px;
+    }
+
+    .latihan-title {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-weight: bold;
+        margin-bottom: 5px;
+    }
+
+    .icon-inline {
+      align-items: left;
+      width: 18px;
+      height: 18px;
+      vertical-align: middle;
+      margin-right: 6px;
+    }
+
+
+    .btn-mulai {
+        margin-top: 5px;
+        background: #0F99C7;
+        border: none;
+        color: white;
+        padding: 6px 18px;
+        border-radius: 20px; 
+        cursor: pointer;
+        font-weight: bold;
+        font-size: 0.9rem;
+        width: 18%;
+        letter-spacing: 0.7px;
+        transition: background 0.3s ease;
+    }
+
+    .btn-mulai:hover {
+        background: #0085b5;
+    }
+
+    .btn-countdown {
+        background: #47B885 !important;
+        padding: 6px 18px;
+        font-weight: bold;
+        font-size: 0.9rem;
+        letter-spacing: 0.7px;
+        border-radius: 20px;
+    }
+
+    .latihan-info button{
+        float: right
+    }
+
+    .latihan-finish {
+        background: #B3ECFF;
+        border-radius: 12px;
+        padding: 20px;
+        place-items: center;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        margin-top: 20px;
+    }
+
+    .latihan-finish p {
+        text-align: center;
+        color: #333;
+        font-size: 0.95rem;
+        line-height: 1.6;
+        margin-bottom: 15px;
+    }
+
+    .latihan-finish .highlight {
+        color: #F68026;
+        font-weight: 600;
+    }
+
+    .finish-buttons {
+        display: flex;
+        gap: 10px;
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+
+    .btn-finish {
+        background: #fff;
+        border: 2px solid #999;
+        color: #333;
+        padding: 6px 14px;
+        border-radius: 20px;
+        font-size: 0.9rem;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        transition: all 0.3s ease;
+    }
+
+    .btn-finish .dot {
+        width: 10px;
+        height: 10px;
+        background: #999;
+        border-radius: 50%;
+        display: inline-block;
+    }
+
+    .btn-finish.active {
+        border-color: #00bfff;
+        color: #00bfff;
+    }
+
+    .btn-finish.active .dot {
+        background: #00bfff;
+    }
+
+    .btn-finish.done {
+        color: #999;
+        background: #f2f2f2;
+        border-color: #ddd;
+    }
+
+    .btn-finish.done .dot {
+        background: #999;
+    }
+
+    .btn-finish:hover {
+        opacity: 0.8;
+    }
