@@ -4,7 +4,8 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\LatihanController;
-
+use App\Http\Controllers\ProgresController;
+use App\Http\Controllers\HomeController;
 
 
 /*
@@ -50,7 +51,30 @@ Route::post('/logout', function () {
 
 Route::get('/latihan', [LatihanController::class, 'index']);
 
-Route::get('/hari1', function () {
-    return view('hari1');
-});
-Route::get('/hari1', [LatihanController::class, 'hari1'])->middleware('auth');
+// ✅ Satu route dinamis untuk semua hari
+Route::get('/hari{hari}', [LatihanController::class, 'hari'])->middleware('auth');
+Route::post('/latihan/simpan-bpm', [LatihanController::class, 'simpanBpm'])
+    ->name('latihan.simpan-bpm')
+    ->middleware('auth');
+// Route::post('/latihan/simpan-bpm', [LatihanController::class, 'simpanBpm'])->name('latihan.simpan-bpm');
+
+Route::get('/latihan/mulai-baru', [LatihanController::class, 'mulaiBaru'])->name('latihan.mulaiBaru');
+
+Route::get('/progres', [ProgresController::class, 'hasilVo2max'])
+    ->name('progres.hasil-vo2max')
+    ->middleware('auth');
+
+    // Route::get('/', [HomeController::class, 'index'])->name('home');
+    // Tombol di halaman Home
+// Route::get('/mulai-latihan', [HomeController::class, 'mulaiLatihan'])->name('mulai-latihan');
+Route::get('/catat-latihan-pertama', [HomeController::class, 'catatLatihanPertama'])->name('catat-latihan-pertama');
+Route::get('/aktifkan-sekarang', [HomeController::class, 'aktifkanSekarang'])->name('aktifkan-sekarang');
+
+
+ 
+    use App\Http\Controllers\GoogleReminderController;
+    // Rute ini sekarang menangani POST dari form tanggal
+    Route::post('/google/redirect', [GoogleReminderController::class, 'redirectToGoogle'])->name('google.redirect');
+    
+    // Rute ini tetap sama
+    Route::get('/google/callback', [GoogleReminderController::class, 'handleGoogleCallback']);

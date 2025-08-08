@@ -711,12 +711,15 @@
       <a href="/latihan">Latihan</a>
       <a href="/progres">Progres</a>
       <a href="/profil" class="nav-icon">
-        @php
-            $avatar = auth()->user()->gender === 'Perempuan'
-                        ? asset('images/ava-cewe.png')
-                        : asset('images/ava-cowo.png');
-        @endphp
-        <img src="{{ $avatar }}" alt="Foto Profil">
+      @php
+    $user = auth()->user();
+    $avatar = $user && $user->gender === 'Perempuan'
+        ? asset('images/ava-cewe.png')
+        : asset('images/ava-cowo.png');
+@endphp
+
+<img src="{{ $avatar }}" alt="Foto Profil">
+
       </a>
     </nav>
   </header>
@@ -727,7 +730,9 @@
         <div class="hero-text">
           <h1>Bangun Kebiasaan Sehat Bersama <span>GerakIn</span></h1>
           <p>Mulailah perjalanan sehatmu bersama GerakIn. Ikuti program latihan 7 hari, catat denyut jantung, dan lihat progres kebugaranmu secara langsung</p>
-          <button>Mulai Latihan</button>
+          <button onclick="window.location.href='{{ url('/latihan') }}'">
+              Mulai Latihan
+          </button>
         </div>
         <img src="{{ asset('images/h1.png') }}" class="home1" />
       </div>
@@ -842,7 +847,9 @@
         Kami bantu hitung estimasi VO<sub>2</sub>Max kamu di hari ke-7, dan tampilkan progres kebugaranmu
         dalam grafik sederhana. Jangan lupa cek BMI untuk tahu seberapa sehat berat badanmu!
       </p>
-      <button>Catat Latihan Pertama</button>
+      <button onclick="window.location.href='{{ url('/catat-latihan-pertama') }}'">
+          Catat Latihan Pertama
+      </button>
     </div>
     <div class="summary-img">
       <img src="{{ asset('images/h3.png') }}">
@@ -858,7 +865,9 @@
       <div class="reminder-text">
         <h3>Kamu belum mengaktifkan <br>reminder nih</h3>
         <h3>Yuk, <span style="color:#F68026;">aktifkan reminder</span><br> supaya nggak lupa!</h3>
-        <button>Aktifkan Sekarang</button>
+        <button onclick="window.location.href='{{ url('/aktifkan-sekarang') }}'">
+            Aktifkan Sekarang
+        </button>
       </div>
     </div>
   </section>

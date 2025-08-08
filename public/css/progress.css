@@ -1,0 +1,669 @@
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins';
+    }
+
+    body {
+      background: #fff;
+      color: #222;
+      padding-top: 100px;
+    }
+
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 1000;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 2rem;
+      box-shadow: 0 6px 20px rgba(242, 114, 25, 0.1);
+      border-bottom: 1.5px solid rgba(242, 114, 25, 0.15);
+      background-color: white;
+      height: 80px;
+    }
+
+    header img.logo {
+      height: 60px;
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: black;
+      font-weight: 500;
+      font-size: 0.90rem;
+      line-height: 1;
+      position: relative;
+    }
+
+    nav a.active {
+      color: #F68026;
+    }
+
+    nav a.active::after {
+      content: '';
+      position: absolute;
+      bottom: -6px;
+      left: 0;
+      width: 100%;
+      height: 2px;
+      background: #F68026;
+    }
+
+    nav img {
+      height: 30px;
+    }
+
+    .nav-icon svg {
+      width: 24px;
+      height: 24px;
+      vertical-align: middle;
+    }
+
+    .footer {
+      background: #FFF2E6;
+      padding: 0.75rem 2rem;
+      margin-top: 40px;
+      height: auto;
+    }
+
+    .footer-content {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .footer-content img {
+      height: 55px;
+    }
+
+    .footer-content p {
+      font-size: 0.8rem;
+      color: #333;
+    }
+
+    .container {
+      max-width: 900px;
+      width: 1100px;
+      max-width: 1200px;
+      margin-left: auto;
+      margin-right: auto;
+      padding: 0 1rem;
+    }
+
+    .header-content {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1.5rem;
+    }
+
+    .header-content h2 {
+      font-size: 1.5rem;
+      margin-bottom: 8px;
+    }
+
+    .highlight {
+      color: #F27219;
+      font-weight: bold;
+    }
+
+    .progress-row {
+      display: flex;
+      align-items: center;
+      margin-bottom: 0.5rem;
+      margin-top: 0.75rem;
+      flex-wrap: wrap;
+      font-size: 0.80rem;
+      gap: 10px;
+    }
+
+    .icon-inline {
+      align-items: left;
+      width: 18px;
+      height: 18px;
+      vertical-align: middle;
+      margin-right: 6px;
+    }
+
+    .progress-calendar {
+      width: 14px;
+      height: 14px;
+    }
+
+    .section {
+      margin-top: 2rem;
+      padding: 1.5rem;
+      border-radius: 12px;
+      border: 1px solid #eee;
+    }
+
+    .section h3 {
+      display: flex;
+      align-items: center;
+      font-size: 1.1rem;
+      margin-bottom: 1rem;
+    }
+
+    .chart{
+        margin-top: 1rem;
+        width: 500px;
+        max-width: 900px;
+    }
+
+    .vo2max, .bmi-info, .start-section {
+      margin-top: 1rem;
+    }
+
+    .flex {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .bmi-kategori {
+        display: inline-flex;
+        align-items: center;   /* ✅ Pastikan icon & teks sejajar tengah */
+        gap: 6px;              /* Jarak icon dan teks */
+        vertical-align: middle;
+    }
+    
+    .bmi-kategori img {
+        width: 18px;
+        height: 18px;
+        display: block;        /* ✅ Hilangkan spasi ekstra bawaan inline image */
+        margin-top: -1px;      /* Opsional: tweak posisi agar lebih rapi */
+    }
+
+    .vo2max {
+      flex: 1 1 300px;
+      padding: 1rem;
+      border-radius: 10px;
+    }
+
+    .vo2max-title img {
+      width: 20px;
+      height: 20px;
+    }
+
+    .vo2max p {
+      font-size: 0.9rem;
+    }
+
+    .bmi-box {
+        flex: 1;
+        width: 30%;
+        min-width: 200px;
+        padding: 25px;
+        border-radius: 15px;
+        margin-left: -25px;
+        background-color: #FFF0E5;
+    }
+
+    .vo2max .badge {
+      margin-top: 0.5rem;
+    }
+
+    .badge {
+        display: inline-flex;
+        align-items: center; /* Center vertikal */
+        gap: 5px; /* Jarak antara icon dan teks */
+        padding: 4px 8px;
+        border-radius: 5px;
+        margin-left: auto;
+        margin-right: auto;
+        margin-top: 8px;
+    }
+    .badge img {
+        width: 18px;
+        height: 18px;
+        object-fit: contain;
+    }
+
+    .gen_age {
+      display: flex;
+      gap: 5px;
+      justify-content: center;
+      margin: 0;
+      margin-bottom: 5px;
+      width: 100%;
+    }
+
+     .hasil_vo, .skala{
+      margin-bottom: 5px;
+    }
+
+    .badge.female {
+      background: #FFE1E1;
+      color: black;
+      width: 49%;
+      font-size: 0.8rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 35px;;
+    }
+    .badge.male {
+      background: #FFE1E1;
+      color: black;
+      width: 49%;
+      font-size: 0.8rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+    }
+
+    .badge.age {
+      font-size: 0.8rem;
+      width: 49%;
+      background: #D1F3FF;
+      color: #222;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+    }
+
+    .badge.category {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;  /* ⬅️ Center icon + teks */
+      gap: 6px;
+      background-color: #D7F4E2;
+      color: #2A9D8F;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 5px;
+      text-align: center;
+    }
+
+    .badge .hasil_vo {
+        background: #D7F4E2;
+        width: 100%;
+        margin-top: 2rem;
+    }
+
+    .hasil_vo {
+      display: flex;
+      align-items: center; /* Biar icon dan teks center atas-bawah */
+      gap: 12px; /* Jarak antara icon dan teks */
+    }
+    
+    .hasil_vo .icon-vo2max {
+        width: 20px;
+        height: 20px;
+        object-fit: contain;
+    }
+
+    .bmi-chart {
+        flex: 1;
+        width: 50%;
+        min-width: 300px;
+    }
+
+    .grafik {
+        flex: 1;
+        width: 50%;
+    }
+
+    .title-bmi {
+      display: flex;
+      align-items: center;
+      gap: 8px; /* jarak icon dengan teks */
+      margin-bottom: 0.5rem;
+  }
+
+  .icon-badge {
+    width: 18px;
+    height: 18px;
+    object-fit: contain;
+}
+  
+  .icon-bmi {
+      width: 27px;
+      height: 27px;
+      object-fit: contain;
+  }
+
+    .chart img,
+    .bmi-chart img {
+        max-width: 100%;
+        width: 100%;
+        border-radius: 10px;
+    }
+
+    .bmi-box p,
+    .vo2max p {
+      font-size: 0.85rem;
+      margin-top: 0.5rem;
+      font-style: 'poppins';
+      text-align: justify;
+    }
+
+    .bmi-result {
+      margin-top: 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .start-section {
+      margin-top: 2rem;
+      background: #FFF6F1;
+      padding: 1.5rem;
+      text-align: center;
+      border-radius: 12px;
+    }
+
+    .start-section button {
+      background: #F27219;
+      color: #fff;
+      padding: 0.8rem 1.4rem;
+      border: none;
+      border-radius: 8px;
+      margin-top: 1rem;
+      cursor: pointer;
+      font-weight: 600;
+    }
+
+    .small-text {
+      flex: 2;
+      width: 50%;
+      font-size: 0.85rem;
+      margin-bottom: 10px;
+    }
+
+    /* Tambahan Styling untuk Tampilan BMI sesuai Desain Gambar 2 */
+
+    .bmi-section {
+        display: flex;
+        align-items: center; /* Centers items vertically */
+        justify-items: center; /* Centers items horizontally */
+        gap: 3rem;
+        border: none;
+        flex-wrap: wrap; /* biar tetap responsif */
+    }
+
+    .badge-group {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      margin: 0.75rem 0;
+      width: 100%;
+    }
+
+    .badge-pink,
+    .badge-blue {
+      width: 144px; /* ✅ ukuran fix lebih kecil */
+      background-color: #FFE1E1;
+      color: #222;
+      font-size: 0.85rem;
+      padding: 0.4rem 0.8rem;
+      border-radius: 8px;
+  
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+    }
+
+    .badge-blue {
+        background-color: #D1F3FF;
+    }
+
+    .bmi-result-box {
+      background: #D7F4E2;
+      border-radius: 10px;
+      width: 60%;
+      height: 50px;
+      margin-top: 10px;
+      padding: 1rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .bmi-result-content {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+  }
+  
+  .bmi-result-content img.icon-badge {
+    flex: 1;
+      width: 27px;
+      height: 27px;
+      align-items: center;
+      justify-content: center;
+  }
+  
+  .bmi-result-content h3 {
+      flex: 2;
+      font-size: 1rem;
+      font-weight: 700;
+      margin: 0;
+      align-items: center;
+      justify-content: center;
+  }
+
+    .bmi-result-box h3 {
+      flex: 2;
+      justify-content: center;
+      text-align: center;
+    }
+
+    .badge.hasil_vo {
+      background-color: #D7F4E2;
+      color: black;
+      font-size: 0.85rem;
+      font-weight: 900;
+      padding: 0.5rem 1rem;
+      border-radius: 8px;
+      display: inline-block;
+      width: 100%;
+      text-align: center;
+    }
+    
+    .small-text {
+      color: black;
+      white-space: nowrap;
+      display: flex;
+      align-items: center;
+      text-align: center;
+      justify-items: center;
+      gap: 5px; /* jarak antara icon dan teks */
+      font-size: 14px;
+    }
+
+    .pin {
+      margin-top: 10px;
+      width: 20px;
+      height: 20px;
+      object-fit: contain;
+    }
+    
+    .vo2max img {
+      max-width: 100%;
+      width: 100%;
+      height: auto;
+      border-radius: 10px; /* opsional jika ingin rounded */
+          /* beri jarak dari elemen atas jika perlu */
+    }
+
+    .custom-dropdown {
+      border: none;
+      background: transparent;
+      font-size: 14px;
+      color: #333;
+      padding: 2px 4px;
+      outline: none;
+      appearance: none; /* Hilangkan arrow bawaan browser */
+      -webkit-appearance: none;
+      -moz-appearance: none;
+      cursor: pointer;
+  }
+  
+  .custom-dropdown:focus {
+      outline: none;
+      box-shadow: none;
+  }
+  
+  .custom-dropdown option {
+      color: #333;
+      background: #fff;
+  }
+  
+  .title-bmi {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+}
+
+.title-bmi .icon-title {
+    width: 27px;     /* ukuran fix */
+    height: 27px;    /* ukuran fix */
+    object-fit: contain;
+    display: inline-block;
+}
+
+.info-text {
+  margin-top: 0.5rem;
+  font-size: 0.9rem;
+}
+
+.desc-text {
+  margin-top: 0.7rem;
+  line-height: 21px;
+  font-size: 0.8rem;
+  text-align: justify;
+  align-items: center;
+}
+
+.desc-text strong {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px; /* jarak antara icon dan teks */
+}
+
+.desc-text strong img {
+  width: 18px;
+  height: 18px;
+  object-fit: contain;
+}
+
+.source-text {
+  font-size: 0.75rem;
+  color: #666;
+  text-align: right;
+  margin-top: 3px;
+  margin-bottom: 6px;
+  font-style: italic;
+}
+
+.source-text a {
+  color: #666;
+  text-decoration: underline;
+}
+
+.source-text a:hover {
+  color: #F27219;
+}
+
+.start-section {
+    /* margin-top: 2rem; */
+    background: #FEF2F2;
+    padding: 1.5rem;
+    border-radius: 12px;
+
+    display: flex;
+    justify-content: center;    /* ✅ Semua isi center */
+    align-items: center;        /* ✅ Tengah vertikal */
+    gap: 15px;
+    text-align: center;
+}
+
+.start-section h3 {
+  margin: 0;
+  font-size: 1.1rem;
+}
+
+.start-section button {
+  padding: .55rem 1.5rem;
+  background: #F68026;
+  border: 1.5px solid #F27219;
+  border-radius: 30px;
+  color: #fff;
+  font-weight: bold;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.start-section button:hover {
+  background-color: white;
+  border: 1.5px solid #F27219;
+  color: #F27219;
+}
+
+.start-content {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  justify-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.start-content h3{
+  text-align: center;
+  align-items: center;
+  justify-items: center;
+  justify-content: center;
+}
+
+.start-icon {
+  width: 29px;
+  height: 29px;
+  object-fit: contain;
+  vertical-align: middle;
+}
+
+.header-content label {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-weight: 500;
+}
+
+.header-content select {
+  border: none;
+  padding: 4px 8px;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.header-content img {
+  width: 18px;
+  height: 18px;
+}

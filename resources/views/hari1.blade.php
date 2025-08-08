@@ -95,10 +95,10 @@
 
     <!----LATIHAN INTI---->
         <div class="latihan-section">
-            <div class="latihan-header">
-                <h2>2. Latihan Inti</h2>
-                <span class="putaran">Putaran 1 dari 3</span>
-            </div>
+             <div class="latihan-header">
+            <h2>2. Latihan Inti</h2>
+            <span id="putaran-status" class="putaran">Putaran 1 dari 3</span>
+        </div>
             <p class="latihan-subtitle">
                 <strong>Ikuti Latihan ini Sesuai Urutannya untuk Hasil Maksimal!</strong><br>
                 <span>Setiap gerakan dirancang dengan urutan tertentu agar tubuhmu siap, kuat, dan tetap aman. 
@@ -217,52 +217,48 @@
             </div>
 
             <!-- CARD PENUTUP -->
-            <div class="latihan-finish">
-                <p>
-                    <strong>Selesaikan semua gerakan di atas sebanyak</strong> <b class="highlight">3 kali putaran</b><strong>.</strong><br>
-                    Istirahatlah kurang lebih <span class="highlight">30 detik</span> di antara tiap putaran.<br>
-                    <span class="highlight">Tandai</span> setiap putaran selesai — karena progres itu layak dirayakan!
-                </p>
+            <!-- CARD PENUTUP -->
+        <div class="latihan-finish">
+            <p>
+                <strong>Selesaikan semua gerakan di atas sebanyak</strong> <b class="highlight">3 kali putaran</b><strong>.</strong><br>
+                Istirahatlah kurang lebih <span class="highlight">30 detik</span> di antara tiap putaran.<br>
+                <span class="highlight">Tandai</span> setiap putaran selesai — karena progres itu layak dirayakan!
+            </p>
 
-                <div class="finish-container">
-                    <div class="finish-buttons">
-                        <label class="checkbox-label">
-                            <input type="checkbox" id="putaran1">
-                            <span>Putaran 1</span>
-                        </label>
-                        <button class="btn-finish active"></span> Mulai Putaran 2</button>
-                        <button class="btn-finish" disabled></span> Mulai Putaran 3</button>
-                    </div>
+            <div class="finish-container">
+                <div class="finish-buttons">
+                    <button class="btn-finish active">Mulai Putaran 2</button>
+                    <button class="btn-finish" disabled>Mulai Putaran 3</button>
                 </div>
             </div>
+        </div>
         </div>
 
         <div class="card-denyut">
-            <div class="denyut-left">
-                <h3>Catat Denyut Jantungmu Sekarang!</h3>
-                <p>
-                    Setelah menyelesaikan latihan inti hari ini, saatnya kamu mengukur denyut jantung untuk melihat
-                    seberapa keras tubuhmu bekerja.
-                </p>
-                <strong>Langkah-Langkah:</strong>
-                <ol>
-                    <li>Duduk tenang selama 30 detik setelah latihan.</li>
-                    <li>Temukan denyut di pergelangan tangan atau leher.</li>
-                    <li>Hitung jumlah denyutan selama 15 detik, lalu kalikan dengan 4.</li>
-                    <li>Kemudian masukkan hasil denyut jantungmu di bawah ini!</li>
-                </ol>
+        <div class="denyut-left">
+            <h3>Catat Denyut Jantungmu Sekarang!</h3>
+            <p>
+                Setelah menyelesaikan latihan inti hari ini, saatnya kamu mengukur denyut jantung untuk melihat
+                seberapa keras tubuhmu bekerja.
+            </p>
+            <strong>Langkah-Langkah:</strong>
+            <ol>
+                <li>Duduk tenang selama 30 detik setelah latihan.</li>
+                <li>Temukan denyut di pergelangan tangan atau leher.</li>
+                <li>Hitung jumlah denyutan selama 15 detik.</li>
+                <li>Kemudian masukkan hasil denyut jantungmu di bawah ini!</li>
+            </ol>
 
-                <div class="denyut-input">
-                    <input type="text" placeholder="Hasil Denyut Jantung">
-                    <span class="bpm-label">BPM</span>
-                    <button class="btn-simpan">Simpan</button>
-                </div>
-            </div>
-
-            <div class="denyut-right">
-                <img src="{{ asset('images/latihan catat-denyut.png') }}">
+            <div class="denyut-input">
+                <input id="input-denyut" type="text" placeholder="Hasil Denyut Jantung" disabled>
+                <span class="bpm-label">BPM</span>
+               <button id="btn-simpan" class="btn-simpan" disabled>Simpan</button>
             </div>
         </div>
+        <div class="denyut-right">
+            <img src="{{ asset('images/latihan catat-denyut.png') }}">
+        </div>
+    </div>
 
         <!-- PENDINGINAN -->
         <div class="session-card">
@@ -303,57 +299,158 @@
         </div>
     </footer>
 
-    <script>
-        document.addEventListener("DOMContentLoaded", () => {
-            const videos = document.querySelectorAll(".session-video, .latihan-video");
-            const modal = document.getElementById("video-modal");
-            const iframe = document.getElementById("video-frame");
-            const closeBtn = document.querySelector(".close-btn");
+  <script>
+ const HARI_KE = {{ $hari_ke }};
+    document.getElementById("btn-simpan").addEventListener("click", function () {
+    const bpm = document.getElementById("input-denyut").value;
 
-            // Buka modal
-            videos.forEach(video => {
-                video.addEventListener("click", () => {
-                    const videoURL = video.getAttribute("data-video") + "?autoplay=1";
-                    iframe.src = videoURL;
-                    modal.style.display = "block";
+    if (bpm === "") {
+        alert("Harap masukkan hasil denyut jantung terlebih dahulu!");
+        return;
+    }
+
+    fetch("{{ route('latihan.simpan-bpm') }}", {
+    method: "POST",
+    headers: {
+        "Content-Type": "application/json",
+        "Accept": "application/json",
+        "X-CSRF-TOKEN": "{{ csrf_token() }}"
+    },
+    body: JSON.stringify({
+    hari_ke: HARI_KE,
+    bpm: bpm
+})
+})
+
+    .then(res => res.json())
+    .then(data => {
+        if (data.success) {
+            alert("✅ BPM berhasil disimpan!");
+        }
+    })
+    .catch(err => console.error(err));
+});
+document.addEventListener("DOMContentLoaded", () => {
+    let currentPutaran = 1;
+    const putaranStatus = document.getElementById("putaran-status");
+    const buttons = document.querySelectorAll(".btn-finish");
+    const finishContainer = document.querySelector(".finish-buttons");
+    const inputDenyut = document.getElementById("input-denyut");
+    const btnSimpan = document.getElementById("btn-simpan");
+    const latihanSection = document.querySelector(".latihan-section");
+
+    // ✅ Tambah checkbox Putaran 1 (tidak tercentang)
+    const putaran1Checkbox = document.createElement("label");
+    putaran1Checkbox.classList.add("checkbox-label");
+    putaran1Checkbox.innerHTML = `
+        <input type="checkbox" id="chk-putaran1">
+        <span>Putaran 1</span>
+    `;
+    finishContainer.insertBefore(putaran1Checkbox, buttons[0]);
+
+    // Disable tombol Putaran 3 di awal
+    buttons[1].disabled = true;
+
+    // Fungsi cek denyut
+    function cekPutaran() {
+        if (currentPutaran === 3) {
+            inputDenyut.disabled = false;
+            btnSimpan.disabled = false;
+        } else {
+            inputDenyut.disabled = true;
+            btnSimpan.disabled = true;
+        }
+    }
+
+    // Event klik tombol putaran
+    buttons.forEach((btn, index) => {
+        btn.addEventListener("click", function () {
+            currentPutaran = index + 2; // Putaran 2 atau 3
+            putaranStatus.textContent = `Putaran ${currentPutaran} dari 3`;
+
+            // Ubah tombol menjadi checkbox kosong
+            const checkboxLabel = document.createElement("label");
+            checkboxLabel.classList.add("checkbox-label");
+            checkboxLabel.innerHTML = `
+                <input type="checkbox" id="chk-putaran${currentPutaran}">
+                <span>Putaran ${currentPutaran}</span>
+            `;
+            finishContainer.insertBefore(checkboxLabel, btn);
+            btn.remove();
+
+            // Scroll otomatis ke awal latihan inti
+            latihanSection.scrollIntoView({ behavior: "smooth" });
+
+            // Jika Putaran 2, aktifkan Putaran 3 hanya setelah user centang checkbox Putaran 2
+            if (currentPutaran === 2) {
+                const chk2 = document.getElementById("chk-putaran2");
+                chk2.addEventListener("change", () => {
+                    if (chk2.checked) {
+                        buttons[1].disabled = false;
+                        buttons[1].classList.add("active");
+                    } else {
+                        buttons[1].disabled = true;
+                        buttons[1].classList.remove("active");
+                    }
                 });
-            });
+            }
 
-            // Tutup modal
-            closeBtn.addEventListener("click", () => {
-                modal.style.display = "none";
-                iframe.src = "";
-            });
-
-            window.addEventListener("click", (e) => {
-                if (e.target === modal) {
-                    modal.style.display = "none";
-                    iframe.src = "";
-                }
-            });
-
-            //countdown button
-            document.querySelectorAll('.btn-mulai').forEach(button => {
-                button.addEventListener('click', function () {
-                    let duration = parseInt(this.getAttribute('data-duration')); // ambil waktu dari data-duration
-                    let countdown = duration;
-                    this.classList.add('btn-countdown');
-                    this.disabled = true;
-
-                    let timer = setInterval(() => {
-                        this.textContent = `00:${countdown < 10 ? '0' : ''}${countdown}`;
-                        countdown--;
-
-                        if (countdown < 0) {
-                            clearInterval(timer);
-                            this.textContent = "Selesai";
-                            this.style.background = "#47B885";
-                        }
-                    }, 1000);
-                });
-            });
+            cekPutaran();
         });
-    </script>
+    });
+
+    // Popup video
+    const videos = document.querySelectorAll(".session-video, .latihan-video");
+    const modal = document.getElementById("video-modal");
+    const iframe = document.getElementById("video-frame");
+    const closeBtn = document.querySelector(".close-btn");
+
+    videos.forEach(video => {
+        video.addEventListener("click", () => {
+            const videoURL = video.getAttribute("data-video") + "?autoplay=1";
+            iframe.src = videoURL;
+            modal.style.display = "block";
+        });
+    });
+
+    closeBtn.addEventListener("click", () => {
+        modal.style.display = "none";
+        iframe.src = "";
+    });
+
+    window.addEventListener("click", (e) => {
+        if (e.target === modal) {
+            modal.style.display = "none";
+            iframe.src = "";
+        }
+    });
+
+    // Countdown button
+    document.querySelectorAll('.btn-mulai').forEach(button => {
+        button.addEventListener('click', function () {
+            let duration = parseInt(this.getAttribute('data-duration'));
+            let countdown = duration;
+            this.classList.add('btn-countdown');
+            this.disabled = true;
+
+            let timer = setInterval(() => {
+                this.textContent = `00:${countdown < 10 ? '0' : ''}${countdown}`;
+                countdown--;
+
+                if (countdown < 0) {
+                    clearInterval(timer);
+                    this.textContent = "Selesai";
+                    this.style.background = "#47B885";
+                }
+            }, 1000);
+        });
+    });
+
+    cekPutaran();
+});
+</script>
+
+
 
 </body>
 </html>

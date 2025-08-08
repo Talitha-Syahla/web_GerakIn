@@ -27,6 +27,8 @@ class User extends Authenticatable
         'goal',
         'email',
         'password',
+        'google_token',
+    'google_refresh_token',
     ];
 
     /**

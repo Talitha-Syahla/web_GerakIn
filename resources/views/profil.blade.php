@@ -693,10 +693,76 @@
         min-width: unset;
       }
     }
-
+    /* Styling untuk Google Reminder Modal yang sudah diganti namanya */
+    .gr-modal {
+        display: none; /* Hidden by default */
+        position: fixed;
+        z-index: 1000;
+        left: 0;
+        top: 0;
+        width: 100%;
+        height: 100%;
+        overflow: auto;
+        background-color: rgba(0,0,0,0.4);
+    }
+    .gr-modal-content {
+        background-color: #fefefe;
+        margin: 15% auto;
+        padding: 20px;
+        border: 1px solid #888;
+        width: 80%;
+        max-width: 400px;
+        border-radius: 8px;
+    }
+    .gr-modal-close {
+        color: #aaa;
+        float: right;
+        font-size: 28px;
+        font-weight: bold;
+    }
+    .gr-modal-close:hover,
+    .gr-modal-close:focus {
+        color: black;
+        text-decoration: none;
+        cursor: pointer;
+    }
+    .gr-modal-button {
+        background-color: #F26E21;
+        color: white;
+        padding: 10px 20px;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+        width: 100%;
+        margin-top: 10px;
+    }
   </style>
 </head>
 <body>
+@if ($errors->any())
+    <div style="padding: 15px; background-color: #f8d7da; color: #721c24; border: 1px solid #f5c6cb; border-radius: 5px; margin-bottom: 20px;">
+        <strong>Oops! Terjadi kesalahan validasi:</strong>
+        <ul style="margin-left: 20px; margin-top: 10px;">
+            @foreach ($errors->all() as $error)
+                <li>{{ $error }}</li>
+            @endforeach
+        </ul>
+    </div>
+@endif
+
+{{-- Menampilkan pesan sukses dari session --}}
+@if (session('success'))
+    <div style="padding: 15px; background-color: #d4edda; color: #155724; border: 1px solid #c3e6cb; border-radius: 5px; margin-bottom: 20px;">
+        {{ session('success') }}
+    </div>
+@endif
+
+{{-- Menampilkan pesan error umum dari session --}}
+@if (session('error'))
+    <div style="padding: 15px; background-color: #f8d7da; color: #721c24; border: 1px solid #f5c6cb; border-radius: 5px; margin-bottom: 20px;">
+        {{ session('error') }}
+    </div>
+@endif
   <header>
     <img src="{{ asset('images/Logo.png') }}" class="logo" >
     <nav>
@@ -811,35 +877,52 @@
   <div class="right-cards">
     <!-- Card Reminder -->
     <div class="reminder-card">
-      <h4 class="profile-section-title" style="border-bottom-color: #F26E21;">
-        Reminder Latihan        
-      </h4>
-      <p style="font-size: 0.80rem; color: #333; text-align: justify; margin-top: 0.5rem;">
-        GerakIn akan mengirimkan email pengingat setiap pukul 07.00 pagi supaya kamu tidak lupa untuk latihan. Mulai harimu dengan gerakan kecil, untuk perubahan besar!
-      </p>
+    <h4 class="profile-section-title" style="border-bottom-color: #F26E21;">
+        Reminder Latihan
+    </h4>
+    <p style="font-size: 0.80rem; color: #333; text-align: justify; margin-top: 0.5rem;">
+        Atur pengingat di Google Calendar Anda untuk memulai latihan setiap pukul 07.00 pagi. Mulai harimu dengan gerakan kecil, untuk perubahan besar!
+    </p>
 
-      <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 0.5rem;">
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 1rem;">
         <div>
-          <img src="{{ asset('images/icon-pro8.png') }}" alt="Icon Reminder" class="icon-inline">
-          <strong style="font-weight: 700; font-size: 0.8rem;">Reminder Harian</strong>
+            <img src="{{ asset('images/icon-pro8.png') }}" alt="Icon Reminder" class="icon-inline">
+            <strong style="font-weight: 700; font-size: 0.8rem;">Atur Jadwal di Google Calendar</strong>
         </div>
-        <label class="switch">
-          <input type="checkbox">
-          <span class="slider round"></span>
-        </label>
-      </div>
-      <p style="font-size: 0.72rem; color: #F2630A; margin-top: 0.5rem; text-align: center; font-style: italic;">
-        *Jika reminder dimatikan – kamu tidak akan menerima email latihan
-      </p>
+        {{-- Tombol untuk membuka modal --}}
+        <button id="setupGoogleReminderBtn" style="display: flex; background-color: #F27219; color: white; border: none; padding: 16px 16px; border-radius: 30px; height: 50px; text-align: center; align-items: center; cursor: pointer;">
+            Atur Reminder
+        </button>
+    </div>
 
-      <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 0.5rem;">
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 1rem;">
         <div style="display: flex; align-items: center; gap: 0.5rem;">
-          <img src="{{ asset('images/icon-pro9.png') }}" class="icon-inline">
-          <span style="font-weight: 700; font-size: 0.80rem;">Jam</span>
+            <img src="{{ asset('images/icon-pro9.png') }}" class="icon-inline">
+            <span style="font-weight: 700; font-size: 0.80rem;">Jam</span>
         </div>
         <div style="font-size: 0.75rem; font-weight: 500;">07:00 WIB</div>
-      </div>
     </div>
+</div>
+
+<!-- Modal Form untuk memilih tanggal dengan ID dan Class baru -->
+<div id="googleReminderModal" class="gr-modal">
+    <div class="gr-modal-content">
+        <span class="gr-modal-close">&times;</span>
+        <h5 style="margin-top:0;">Atur Periode Reminder</h5>
+        <form action="{{ route('google.redirect') }}" method="POST">
+            @csrf
+            <div style="margin-bottom: 10px;">
+                <label for="start_date" style="display:block; margin-bottom: 5px;">Mulai Tanggal:</label>
+                <input type="date" id="start_date" name="start_date" required style="width: 100%; padding: 8px; border-radius: 4px; border: 1px solid #ccc;">
+            </div>
+            <div style="margin-bottom: 10px;">
+                <label for="end_date" style="display:block; margin-bottom: 5px;">Sampai Tanggal:</label>
+                <input type="date" id="end_date" name="end_date" required style="width: 100%; padding: 8px; border-radius: 4px; border: 1px solid #ccc;">
+            </div>
+            <button type="submit" class="gr-modal-button">Hubungkan ke Google & Buat Event</button>
+        </form>
+    </div>
+</div>
 
     <!-- Card Progres Latihan Mingguan -->
     <div class="weekly-progress-card">
@@ -855,7 +938,6 @@
         <img src="{{ asset('images/icon-pro13.png') }}" class="icon-inline">
         <p class="progress-bold">7/7 Hari Telah Selesai</p>
         <p class="progress-date">19/05 - 25/05</p>
-        <img src="{{ asset('images/icon-pro15.png') }}" alt="Calendar Icon" class="progress-calendar">
       </div>
 
       <div class="progress-row">
@@ -864,13 +946,13 @@
       </div>
 
       <div class="progress-btn-group">
-        <button class="btn-start">
-          <img src="{{ asset('images/icon-pro16.png') }}" class="icon-inline" />
-          Mulai Lagi
+        <button class="btn-start" onclick="window.location.href='{{ url('/latihan?new_week=1') }}'">
+            <img src="{{ asset('images/icon-pro16.png') }}" class="icon-inline" />
+            Mulai Lagi
         </button>
-        <button class="btn-result">
-          <img src="{{ asset('images/icon-pro17.png') }}" class="icon-inline" />
-          Lihat Hasil
+        <button class="btn-result" onclick="window.location.href='{{ url('/progres?latest_week=1') }}'">
+            <img src="{{ asset('images/icon-pro17.png') }}" class="icon-inline" />
+            Lihat Hasil
         </button>
       </div>
     </div>
@@ -967,43 +1049,91 @@
   </div>
   
   <script>
-    const modal = document.getElementById("editModal");
+    // --- PENGELOLAAN MODAL UNTUK EDIT PROFIL ---
+    const editModal = document.getElementById("editModal");
+    const editBtn = document.querySelector(".edit-btn");
 
-    // ✅ Gunakan fungsi openModal agar body tidak bisa discroll saat modal terbuka
-    document.querySelector(".edit-btn").addEventListener("click", openModal);
-
-    function openModal() {
-      modal.style.display = 'flex';
-      document.body.classList.add('modal-open');
+    // Fungsi untuk membuka modal edit
+    function openEditModal() {
+        if (editModal) {
+            editModal.style.display = 'flex';
+            document.body.classList.add('modal-open');
+        }
     }
 
-    function closeModal() {
-      modal.style.display = 'none';
-      document.body.classList.remove('modal-open');
+    // Fungsi untuk menutup modal edit
+    function closeEditModal() {
+        if (editModal) {
+            editModal.style.display = 'none';
+            document.body.classList.remove('modal-open');
+        }
     }
 
-    // ❌ Jangan lupa close dari klik luar modal juga
+    // Pasang event listener ke tombol edit
+    if (editBtn) {
+        editBtn.addEventListener("click", openEditModal);
+    }
+    
+    // Pasang event listener ke tombol close di dalam modal edit
+    const editModalCloseBtn = editModal.querySelector(".close");
+    if(editModalCloseBtn) {
+        editModalCloseBtn.addEventListener("click", closeEditModal);
+    }
+
+
+    // --- PENGELOLAAN MODAL UNTUK GOOGLE REMINDER ---
+    const googleReminderModal = document.getElementById("googleReminderModal");
+    const setupGoogleReminderBtn = document.getElementById("setupGoogleReminderBtn");
+    
+    // Pasang event listener ke tombol atur reminder
+    if (setupGoogleReminderBtn) {
+        setupGoogleReminderBtn.onclick = function() {
+            if (googleReminderModal) {
+                googleReminderModal.style.display = "block";
+            }
+        }
+    }
+
+    // Pasang event listener ke tombol close di dalam modal reminder
+    const googleReminderCloseBtn = googleReminderModal.querySelector(".gr-modal-close");
+    if (googleReminderCloseBtn) {
+        googleReminderCloseBtn.onclick = function() {
+            if (googleReminderModal) {
+                googleReminderModal.style.display = "none";
+            }
+        }
+    }
+
+
+    // --- EVENT LISTENER GLOBAL UNTUK MENUTUP MODAL SAAT KLIK DI LUAR ---
     window.onclick = function(event) {
-      if (event.target === modal) {
-        closeModal();
-      }
+        // Cek apakah klik di luar modal edit
+        if (event.target == editModal) {
+            closeEditModal();
+        }
+        // Cek apakah klik di luar modal reminder
+        if (event.target == googleReminderModal) {
+            googleReminderModal.style.display = "none";
+        }
     }
 
+
+    // --- FUNGSI UNTUK TOGGLE PASSWORD ---
     function togglePassword() {
-      const passwordInput = document.getElementById("passwordInput");
-      const eyeOpen = document.getElementById("eyeOpen");
-      const eyeClosed = document.getElementById("eyeClosed");
+        const passwordInput = document.getElementById("passwordInput");
+        const eyeOpen = document.getElementById("eyeOpen");
+        const eyeClosed = document.getElementById("eyeClosed");
 
-      if (passwordInput.type === "password") {
-        passwordInput.type = "text";
-        eyeOpen.style.display = "none";
-        eyeClosed.style.display = "inline";
-      } else {
-        passwordInput.type = "password";
-        eyeOpen.style.display = "inline";
-        eyeClosed.style.display = "none";
-      }
+        if (passwordInput.type === "password") {
+            passwordInput.type = "text";
+            eyeOpen.style.display = "none";
+            eyeClosed.style.display = "inline";
+        } else {
+            passwordInput.type = "password";
+            eyeOpen.style.display = "inline";
+            eyeClosed.style.display = "none";
+        }
     }
-  </script>
+</script>
 </body>
 </html>
